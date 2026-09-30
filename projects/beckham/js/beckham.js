@@ -108,7 +108,7 @@ const updateDatapointsDesktop = filteredData => {
 
 // Hover Events --------------------------------------------------------------------------------------------------
 // Mouse Over
-const mouseOverDesktop = function(event, d) { // Maybe delete event?
+const mouseOverDesktop = function(event, d) { 
     const linesDesktop = d3.line()
     .curve(d3.curveBundle.beta(d.curve))
     .x(d => xDesktop(d.x))
@@ -141,8 +141,14 @@ const mouseOverDesktop = function(event, d) { // Maybe delete event?
     // Enter new paths and merge with existing ones
     pathsDesktop.enter()
     .append("path")
-    .attr("class", "goal-path")
-    .merge(pathsDesktop)  
+        .merge(pathsDesktop)  
+    .attr("class", pathData => {
+  if (pathData[0].club === 'England') {
+    return 'goal-path england';
+  } else {
+    return 'goal-path';
+  }
+})
     .attr("d", linesDesktop)
     .attr("stroke", pathData => colorScaleDesktop(pathData[0].club))
     .attr("stroke-width", 2)
